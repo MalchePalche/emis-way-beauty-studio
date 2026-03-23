@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Запиши час | Emi's Way</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-bg/80 backdrop-blur-lg border-b border-ink/5">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/" class="text-2xl font-serif italic text-rose">Emi's Way</a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="/" class="nav-link">Начало</a>
+          <a href="/about.html" class="nav-link">За нас</a>
+          <a href="/services.html" class="nav-link">Услуги</a>
+          <a href="/gallery.html" class="nav-link">Галерия</a>
+          <a href="/contact.html" class="nav-link">Контакти</a>
+        </div>
+        <a href="/booking.html" class="hidden md:inline-block btn-primary py-2 px-6 text-sm active-booking">Запиши час</a>
+        <button id="mobile-menu-btn" class="md:hidden text-ink p-1" aria-label="Меню">
+          <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-bg/97 backdrop-blur-lg flex-col items-center justify-center gap-8">
+      <a href="/" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Начало</a>
+      <a href="/about.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">За нас</a>
+      <a href="/services.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Услуги</a>
+      <a href="/gallery.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Галерия</a>
+      <a href="/contact.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Контакти</a>
+      <a href="/booking.html" class="btn-primary mt-4">Запиши час</a>
+    </div>
+
+    <main class="pt-20 pb-24 bg-bg min-h-screen">
+      <div id="booking-root"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#F6F3F0] py-16 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="space-y-6">
+          <div class="text-xl font-serif italic text-rose">Emi's Way</div>
+          <p class="text-ink/70 text-sm leading-relaxed">
+            Студио за красота в сърцето на София, посветено на твоята естествена красота и спокойствие.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Навигация</h4>
+          <ul class="space-y-4 text-sm text-ink/70">
+            <li><a href="/" class="hover:text-rose transition-colors">Начало</a></li>
+            <li><a href="/about.html" class="hover:text-rose transition-colors">За нас</a></li>
+            <li><a href="/services.html" class="hover:text-rose transition-colors">Услуги</a></li>
+            <li><a href="/gallery.html" class="hover:text-rose transition-colors">Галерия</a></li>
+            <li><a href="/contact.html" class="hover:text-rose transition-colors">Контакти</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Работно време</h4>
+          <ul class="space-y-2 text-sm text-ink/70">
+            <li>Пон - Пет: 09:00 - 19:00</li>
+            <li>Събота: 10:00 - 17:00</li>
+            <li>Неделя: Почивен ден</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Последвай ни</h4>
+          <div class="flex flex-col space-y-4 text-sm text-ink/70">
+            <a href="https://www.instagram.com/emis.way/" target="_blank" rel="noopener noreferrer" class="hover:text-rose transition-colors">Instagram @emis.way</a>
+            <a href="#" class="hover:text-rose transition-colors">Facebook</a>
+          </div>
+          <div class="mt-8 text-xs text-ink/40">
+            © 2025 Emi's Way
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/booking.tsx"></script>
+    <script type="module" src="/src/site.ts"></script>
+  </body>
+</html>

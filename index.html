@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emi's Way | Студио за красота София</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+      /* ── Testimonials marquee ── */
+      .testimonials-track {
+        overflow: hidden;
+        padding: 8px 0 20px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      }
+      .testimonials-scroll {
+        display: flex;
+        gap: 20px;
+        width: max-content;
+        will-change: transform;
+        animation: marquee-left 35s linear infinite;
+      }
+      .testimonials-scroll-reverse {
+        animation: marquee-right 35s linear infinite;
+      }
+      .testimonials-track:hover .testimonials-scroll {
+        animation-play-state: paused;
+      }
+      @keyframes marquee-left {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      @keyframes marquee-right {
+        0%   { transform: translateX(-50%); }
+        100% { transform: translateX(0); }
+      }
+
+      /* ── Card ── */
+      .testimonial-card {
+        flex-shrink: 0;
+        width: 300px;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        border: 1px solid rgba(201,125,110,0.1);
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: default;
+        overflow: hidden;
+      }
+      .testimonial-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 16px 40px rgba(201,125,110,0.15), 0 4px 12px rgba(0,0,0,0.07);
+      }
+      .testimonial-card::before {
+        content: '\201C';
+        position: absolute;
+        top: 10px;
+        right: 18px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 72px;
+        line-height: 1;
+        color: rgba(201,125,110,0.1);
+        font-style: italic;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* ── Card internals ── */
+      .t-stars {
+        margin-bottom: 12px;
+        color: #C97D6E;
+        font-size: 16px;
+        letter-spacing: 2px;
+      }
+      .t-stars::before {
+        content: "★★★★★";
+      }
+      .t-quote {
+        font-style: italic;
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: rgba(44,44,44,0.8);
+        margin-bottom: 20px;
+      }
+      .t-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .t-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+      .t-author b {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #2C2C2C;
+      }
+      .t-author span {
+        display: block;
+        font-size: 11px;
+        color: rgba(44,44,44,0.45);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .testimonials-scroll { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-bg/80 backdrop-blur-lg border-b border-ink/5">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/" class="text-2xl font-serif italic text-rose">Emi's Way</a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="/" class="nav-link active">Начало</a>
+          <a href="/about.html" class="nav-link">За нас</a>
+          <a href="/services.html" class="nav-link">Услуги</a>
+          <a href="/gallery.html" class="nav-link">Галерия</a>
+          <a href="/contact.html" class="nav-link">Контакти</a>
+        </div>
+        <a href="/booking.html" class="hidden md:inline-block btn-primary py-2 px-6 text-sm">Запиши час</a>
+        <button id="mobile-menu-btn" class="md:hidden text-ink p-1" aria-label="Меню">
+          <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-bg/97 backdrop-blur-lg flex-col items-center justify-center gap-8">
+      <a href="/" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Начало</a>
+      <a href="/about.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">За нас</a>
+      <a href="/services.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Услуги</a>
+      <a href="/gallery.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Галерия</a>
+      <a href="/contact.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Контакти</a>
+      <a href="/booking.html" class="btn-primary mt-4">Запиши час</a>
+    </div>
+
+    <main class="pt-20">
+      <!-- Hero Section -->
+      <section class="py-16 md:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+          <div class="w-full md:w-1/2 reveal">
+            <span class="text-rose font-semibold tracking-widest text-sm uppercase mb-4 block">Студио за красота • София</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-6 italic">
+              Твоята красота — в ръцете на експерти.
+            </h1>
+            <p class="text-lg text-ink/70 max-w-xl mb-10 leading-relaxed">
+              Перманентен грим, лечение на кожата и цялостна грижа за визията ти — с топлота и прецизност.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="/booking.html" class="btn-primary">Запиши час</a>
+              <a href="/services.html" class="flex items-center text-ink font-medium hover:text-rose transition-colors">
+                Разгледай услугите <span class="material-symbols-outlined ml-2">arrow_right_alt</span>
+              </a>
+            </div>
+          </div>
+          <div class="w-full md:w-1/2 reveal stagger-2">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-2xl transform md:rotate-2">
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=1000" alt="Beauty" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Bar -->
+      <section class="bg-[#E8DDD4] py-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="flex items-center gap-3 reveal stagger-1">
+            <span class="material-symbols-outlined text-rose">star</span>
+            <span class="font-medium">4.9 Оценка в Google</span>
+          </div>
+          <div class="flex items-center gap-3 reveal stagger-2">
+            <span class="material-symbols-outlined text-rose">groups</span>
+            <span class="font-medium">5 000+ Доволни клиентки</span>
+          </div>
+          <div class="flex items-center gap-3 reveal stagger-3">
+            <span class="material-symbols-outlined text-rose">history_edu</span>
+            <span class="font-medium">15+ Години опит</span>
+          </div>
+          <div class="flex items-center gap-3 reveal stagger-4">
+            <span class="material-symbols-outlined text-rose">calendar_month</span>
+            <span class="font-medium">Лесно онлайн записване</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Teaser -->
+      <section class="py-24 bg-bg">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-serif italic mb-4">Какво правим за теб</h2>
+            <p class="text-ink/60">Шест категории грижа — всичко на едно място.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Service Card 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all reveal stagger-1 group">
+              <span class="material-symbols-outlined text-rose text-4xl mb-6">brush</span>
+              <h3 class="text-2xl font-serif mb-3">Перманентен грим</h3>
+              <p class="text-ink/70 mb-6 text-sm leading-relaxed">Дълготрайна естествена визия, подчертаваща вашите черти по най-деликатния начин.</p>
+              <a href="/services.html" class="text-rose font-semibold text-sm group-hover:translate-x-1 inline-block transition-transform">Виж повече →</a>
+            </div>
+            <!-- Service Card 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all reveal stagger-2 group">
+              <span class="material-symbols-outlined text-rose text-4xl mb-6">face_6</span>
+              <h3 class="text-2xl font-serif mb-3">Лечения за лице</h3>
+              <p class="text-ink/70 mb-6 text-sm leading-relaxed">Професионални терапии за здрава и сияйна кожа, съобразени с вашите нужди.</p>
+              <a href="/services.html" class="text-rose font-semibold text-sm group-hover:translate-x-1 inline-block transition-transform">Виж повече →</a>
+            </div>
+            <!-- Service Card 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all reveal stagger-3 group">
+              <span class="material-symbols-outlined text-rose text-4xl mb-6">visibility</span>
+              <h3 class="text-2xl font-serif mb-3">Мигли</h3>
+              <p class="text-ink/70 mb-6 text-sm leading-relaxed">Изразителен поглед с висококачествени техники за удължаване и обем.</p>
+              <a href="/services.html" class="text-rose font-semibold text-sm group-hover:translate-x-1 inline-block transition-transform">Виж повече →</a>
+            </div>
+            <!-- Service Card 4 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all reveal stagger-4 group">
+              <span class="material-symbols-outlined text-rose text-4xl mb-6">spa</span>
+              <h3 class="text-2xl font-serif mb-3">Тяло & Депилация</h3>
+              <p class="text-ink/70 mb-6 text-sm leading-relaxed">Гладка кожа и релакс процедури за пълна увереност във всяка ситуация.</p>
+              <a href="/services.html" class="text-rose font-semibold text-sm group-hover:translate-x-1 inline-block transition-transform">Виж повече →</a>
+            </div>
+            <!-- Service Card 5 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all reveal stagger-5 group">
+              <span class="material-symbols-outlined text-rose text-4xl mb-6">face_retouching_natural</span>
+              <h3 class="text-2xl font-serif mb-3">Грим</h3>
+              <p class="text-ink/70 mb-6 text-sm leading-relaxed">Професионален грим за вашите специални поводи и незабравими моменти.</p>
+              <a href="/services.html" class="text-rose font-semibold text-sm group-hover:translate-x-1 inline-block transition-transform">Виж повече →</a>
+            </div>
+            <!-- Service Card 6 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all reveal stagger-6 group">
+              <span class="material-symbols-outlined text-rose text-4xl mb-6">back_hand</span>
+              <h3 class="text-2xl font-serif mb-3">Маникюр & Педикюр</h3>
+              <p class="text-ink/70 mb-6 text-sm leading-relaxed">Изящна грижа за вашите ръце и стъпала с внимание към всеки детайл.</p>
+              <a href="/services.html" class="text-rose font-semibold text-sm group-hover:translate-x-1 inline-block transition-transform">Виж повече →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Teaser -->
+      <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+          <div class="w-full md:w-1/2 reveal">
+            <div class="relative">
+              <div class="absolute -top-4 -left-4 w-64 h-64 bg-rose/10 rounded-full blur-3xl"></div>
+              <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&q=80&w=1000" alt="Emilia" class="w-full h-auto rounded-2xl shadow-xl relative z-10" />
+            </div>
+          </div>
+          <div class="w-full md:w-1/2 reveal stagger-2">
+            <span class="text-rose font-bold tracking-widest text-sm block mb-4">ЗА НАС</span>
+            <h2 class="text-4xl md:text-5xl font-serif italic mb-8 leading-tight">Това не е просто моята работа — това е моята мисия.</h2>
+            <div class="space-y-6 text-ink/70 mb-8">
+              <p>Вярвам, че всяка жена носи уникална красота, която просто се нуждае от леко докосване, за да заблести. Моят подход съчетава дългогодишен опит с най-новите технологии в индустрията.</p>
+              <p>В Emi's Way не предлагаме само услуги, а създаваме пространство, в което се чувствате обгрижени, спокойни и най-вече — себе си.</p>
+            </div>
+            <ul class="space-y-4 mb-10">
+              <li class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-rose">check_circle</span>
+                <span class="font-medium">Индивидуален подход към всяко лице</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-rose">check_circle</span>
+                <span class="font-medium">Сертифицирани материали от най-висок клас</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-rose">check_circle</span>
+                <span class="font-medium">Уютна и хигиенична среда</span>
+              </li>
+            </ul>
+            <a href="/about.html" class="btn-primary">Запознай се с екипа →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="py-24 bg-bg" style="overflow:hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-14">
+          <div class="text-center reveal">
+            <span class="text-rose font-semibold tracking-widest text-sm uppercase mb-3 block">Отзиви</span>
+            <h2 class="text-4xl md:text-5xl font-serif italic mb-6">Какво казват нашите клиентки</h2>
+            <div class="flex items-center justify-center gap-3">
+              <div class="flex gap-1 text-rose">
+                <span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+              </div>
+              <span class="text-ink/50 text-sm">4.9 от 5 · над 500 отзива</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 1 — scrolls left (cards written twice for seamless loop) -->
+        <div class="testimonials-track" style="margin-bottom:1.25rem">
+          <div class="testimonials-scroll" style="display:flex;gap:20px;width:max-content;will-change:transform;animation:marquee-left 35s linear infinite">
+            <!-- set A -->
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Най-доброто място за перманентен грим в София! Емилия е изключителен професионалист и резултатът е повече от перфектен."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">М</div><div><b>Мария Петрова</b><span>Перманентен грим вежди</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Доверих се на Еми за почистване на лице и кожата ми никога не е изглеждала по-добре. Нежни, но ефективни продукти."</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">Е</div><div><b>Елена Стоянова</b><span>Лечение за лице</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Страхотна атмосфера и внимание. Вече години наред правя маникюр само тук и винаги излизам усмихната."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">М</div><div><b>Милена Грозева</b><span>Маникюр & Педикюр</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Мислех, че мигличките за обем са преувеличени, но след първата процедура при Еми не мога без тях. Толкова естествено!"</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">В</div><div><b>Виктория Николова</b><span>Мигли за обем</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Перфектен резултат след процедурата за устни. Спестявам по 20 минути грим всяка сутрин и изглеждам свежа без усилие."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">Д</div><div><b>Десислава Иванова</b><span>Перманентен грим устни</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Най-безболезнената депилация, която съм правила. Персоналът е изключително внимателен и хигиената е на топ ниво."</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">К</div><div><b>Кристина Димитрова</b><span>Депилация</span></div></div></div>
+            <!-- set B (duplicate for seamless loop) -->
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Най-доброто място за перманентен грим в София! Емилия е изключителен професионалист и резултатът е повече от перфектен."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">М</div><div><b>Мария Петрова</b><span>Перманентен грим вежди</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Доверих се на Еми за почистване на лице и кожата ми никога не е изглеждала по-добре. Нежни, но ефективни продукти."</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">Е</div><div><b>Елена Стоянова</b><span>Лечение за лице</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Страхотна атмосфера и внимание. Вече години наред правя маникюр само тук и винаги излизам усмихната."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">М</div><div><b>Милена Грозева</b><span>Маникюр & Педикюр</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Мислех, че мигличките за обем са преувеличени, но след първата процедура при Еми не мога без тях. Толкова естествено!"</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">В</div><div><b>Виктория Николова</b><span>Мигли за обем</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Перфектен резултат след процедурата за устни. Спестявам по 20 минути грим всяка сутрин и изглеждам свежа без усилие."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">Д</div><div><b>Десислава Иванова</b><span>Перманентен грим устни</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Най-безболезнената депилация, която съм правила. Персоналът е изключително внимателен и хигиената е на топ ниво."</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">К</div><div><b>Кристина Димитрова</b><span>Депилация</span></div></div></div>
+          </div>
+        </div>
+
+        <!-- Row 2 — scrolls right (cards written twice for seamless loop) -->
+        <div class="testimonials-track">
+          <div class="testimonials-scroll testimonials-scroll-reverse" style="display:flex;gap:20px;width:max-content;will-change:transform;animation:marquee-right 35s linear infinite">
+            <!-- set A -->
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Еми направи грима ми за сватбата и всички питаха кой майстор ме е гримирал. Изглеждах перфектно от сутринта до края на вечерта!"</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">А</div><div><b>Анастасия Маринова</b><span>Грим за сватба</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Кожата ми е много чувствителна и Еми намери точно правилния подход. Сияеща съм след всяка процедура!"</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">С</div><div><b>Симона Трифонова</b><span>Хидратираща терапия</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Невероятно прецизна работа! Лаковете издържат поне 3 седмици без да се лющят. Препоръчвам на всяка!"</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">Б</div><div><b>Бояна Стефанова</b><span>Гел маникюр</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Процедурата за мигли е невероятно релаксираща. Резултатът е зашеметяващ — очите ми изглеждат изразителни по напълно естествен начин."</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">П</div><div><b>Полина Христова</b><span>Мигли 3D</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Имах страхотен опит от самото начало до края. Еми е не само талантлива, но и много топъл и грижовен човек."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">Г</div><div><b>Габриела Тодорова</b><span>Перманентен грим</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Спа процедурата за ръце е нещо приказно. Кожата ми е като коприна след нея. Правя я преди всяко специално събитие!"</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">Р</div><div><b>Ралица Коева</b><span>Спа за ръце</span></div></div></div>
+            <!-- set B (duplicate for seamless loop) -->
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Еми направи грима ми за сватбата и всички питаха кой майстор ме е гримирал. Изглеждах перфектно от сутринта до края на вечерта!"</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">А</div><div><b>Анастасия Маринова</b><span>Грим за сватба</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Кожата ми е много чувствителна и Еми намери точно правилния подход. Сияеща съм след всяка процедура!"</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">С</div><div><b>Симона Трифонова</b><span>Хидратираща терапия</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Невероятно прецизна работа! Лаковете издържат поне 3 седмици без да се лющят. Препоръчвам на всяка!"</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">Б</div><div><b>Бояна Стефанова</b><span>Гел маникюр</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Процедурата за мигли е невероятно релаксираща. Резултатът е зашеметяващ — очите ми изглеждат изразителни по напълно естествен начин."</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">П</div><div><b>Полина Христова</b><span>Мигли 3D</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Имах страхотен опит от самото начало до края. Еми е не само талантлива, но и много топъл и грижовен човек."</p><div class="t-author"><div class="t-avatar" style="background:#f5e6e3;color:#C97D6E">Г</div><div><b>Габриела Тодорова</b><span>Перманентен грим</span></div></div></div>
+            <div class="testimonial-card"><div class="t-stars"></div><p class="t-quote">"Спа процедурата за ръце е нещо приказно. Кожата ми е като коприна след нея. Правя я преди всяко специално събитие!"</p><div class="t-author"><div class="t-avatar" style="background:#e8f0e8;color:#8FAF8C">Р</div><div><b>Ралица Коева</b><span>Спа за ръце</span></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="py-24 px-6">
+        <div class="max-w-5xl mx-auto bg-rose rounded-[32px] p-12 text-center text-white relative overflow-hidden shadow-2xl reveal">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+          <h2 class="text-4xl md:text-5xl font-serif italic mb-6">Готова за промяната?</h2>
+          <p class="text-white/80 mb-10 text-lg">Запиши своя час сега — отнема само минута.</p>
+          <a href="/booking.html" class="bg-white text-rose px-10 py-4 rounded-full font-bold text-lg hover:bg-bg transition-colors inline-block shadow-lg">Запиши час</a>
+          <div class="mt-8 flex items-center justify-center gap-2 text-sm text-white/70">
+            <span class="material-symbols-outlined text-lg">call</span>
+            <span>+359 88 534 2324</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#F6F3F0] py-16 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="space-y-6">
+          <div class="text-xl font-serif italic text-rose">Emi's Way</div>
+          <p class="text-ink/70 text-sm leading-relaxed">
+            Студио за красота в сърцето на София, посветено на твоята естествена красота и спокойствие.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Навигация</h4>
+          <ul class="space-y-4 text-sm text-ink/70">
+            <li><a href="/" class="hover:text-rose transition-colors">Начало</a></li>
+            <li><a href="/about.html" class="hover:text-rose transition-colors">За нас</a></li>
+            <li><a href="/services.html" class="hover:text-rose transition-colors">Услуги</a></li>
+            <li><a href="/gallery.html" class="hover:text-rose transition-colors">Галерия</a></li>
+            <li><a href="/contact.html" class="hover:text-rose transition-colors">Контакти</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Работно време</h4>
+          <ul class="space-y-2 text-sm text-ink/70">
+            <li>Пон - Пет: 09:00 - 19:00</li>
+            <li>Събота: 10:00 - 17:00</li>
+            <li>Неделя: Почивен ден</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Последвай ни</h4>
+          <div class="flex flex-col space-y-4 text-sm text-ink/70">
+            <a href="https://www.instagram.com/emis.way/" target="_blank" rel="noopener noreferrer" class="hover:text-rose transition-colors">Instagram @emis.way</a>
+            <a href="#" class="hover:text-rose transition-colors">Facebook</a>
+          </div>
+          <div class="mt-8 text-xs text-ink/40">
+            © 2025 Emi's Way
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/site.ts"></script>
+  </body>
+</html>
+

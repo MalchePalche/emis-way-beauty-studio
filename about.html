@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>За нас | Emi's Way</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-bg/80 backdrop-blur-lg border-b border-ink/5">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/" class="text-2xl font-serif italic text-rose">Emi's Way</a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="/" class="nav-link">Начало</a>
+          <a href="/about.html" class="nav-link active">За нас</a>
+          <a href="/services.html" class="nav-link">Услуги</a>
+          <a href="/gallery.html" class="nav-link">Галерия</a>
+          <a href="/contact.html" class="nav-link">Контакти</a>
+        </div>
+        <a href="/booking.html" class="hidden md:inline-block btn-primary py-2 px-6 text-sm">Запиши час</a>
+        <button id="mobile-menu-btn" class="md:hidden text-ink p-1" aria-label="Меню">
+          <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-bg/97 backdrop-blur-lg flex-col items-center justify-center gap-8">
+      <a href="/" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Начало</a>
+      <a href="/about.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">За нас</a>
+      <a href="/services.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Услуги</a>
+      <a href="/gallery.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Галерия</a>
+      <a href="/contact.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Контакти</a>
+      <a href="/booking.html" class="btn-primary mt-4">Запиши час</a>
+    </div>
+
+    <main class="pt-32">
+      <!-- Hero Section -->
+      <section class="pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <span class="text-sm font-medium tracking-[0.2em] text-rose uppercase mb-4 block">НАШАТА ИСТОРИЯ</span>
+          <h1 class="text-5xl md:text-7xl font-serif leading-tight mb-6">Създадено с любов към красотата.</h1>
+          <p class="text-lg md:text-xl text-ink/60 font-light max-w-2xl mx-auto mb-12">
+            Emi's Way е повече от студио — това е място, където се грижим за теб.
+          </p>
+        </div>
+        <div class="max-w-6xl mx-auto relative rounded-2xl overflow-hidden shadow-xl aspect-[21/9] reveal stagger-2">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1500" alt="Studio" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-rose/5 mix-blend-multiply"></div>
+        </div>
+      </section>
+
+      <!-- Founder Section -->
+      <section class="py-24 px-6 bg-[#F6F3F0]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div class="relative group reveal">
+            <div class="absolute -inset-4 bg-rose/10 rounded-2xl -rotate-2 transition-transform group-hover:rotate-0 duration-500"></div>
+            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1000" alt="Founder" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="space-y-8 reveal stagger-2">
+            <div>
+              <h2 class="text-4xl font-serif text-rose mb-6">Емилия Иванова — основател</h2>
+              <div class="space-y-6 text-ink/70 leading-relaxed text-lg">
+                <p>Пътят ми в света на красотата започна преди повече от десетилетие с една проста мечта: да създам пространство, където всяка жена да се чувства видяна, ценена и вдъхновена. Emi's Way се роди като израз на моята страст към детайла и стремежа към съвършенство.</p>
+                <p>Вярвам, че истинската красота не е само външна обвивка, а отражение на вътрешния ни мир. Моята мисия е да помогна на клиентите ни да открият най-добрата версия на себе си чрез персонализирана грижа и професионализъм без компромиси.</p>
+                <p>Всеки детайл в това студио — от избора на материали до аромата на кафето — е подбран с мисъл за вашия комфорт. Добре дошли в нашето семейство.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Values Section -->
+      <section class="py-24 px-6 bg-bg">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16 reveal">
+            <span class="text-sm font-medium tracking-[0.2em] text-rose uppercase mb-4 block">НАШИТЕ ЦЕННОСТИ</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="p-10 rounded-2xl bg-white transition-all hover:shadow-md border border-ink/5 reveal stagger-1">
+              <span class="material-symbols-outlined text-4xl text-rose mb-6">verified_user</span>
+              <h3 class="text-2xl font-serif mb-3">Доверие</h3>
+              <p class="text-ink/60">Изграждаме дълготрайни връзки с нашите клиенти чрез честност и открита комуникация.</p>
+            </div>
+            <div class="p-10 rounded-2xl bg-white transition-all hover:shadow-md border border-ink/5 reveal stagger-2">
+              <span class="material-symbols-outlined text-4xl text-rose mb-6">architecture</span>
+              <h3 class="text-2xl font-serif mb-3">Прецизност</h3>
+              <p class="text-ink/60">Вниманието към всеки малък детайл е това, което ни отличава и гарантира перфектен резултат.</p>
+            </div>
+            <div class="p-10 rounded-2xl bg-white transition-all hover:shadow-md border border-ink/5 reveal stagger-3">
+              <span class="material-symbols-outlined text-4xl text-rose mb-6">health_and_safety</span>
+              <h3 class="text-2xl font-serif mb-3">Безопасност</h3>
+              <p class="text-ink/60">Спазваме най-високите стандарти за хигиена и използваме само сертифицирани продукти.</p>
+            </div>
+            <div class="p-10 rounded-2xl bg-white transition-all hover:shadow-md border border-ink/5 reveal stagger-4">
+              <span class="material-symbols-outlined text-4xl text-rose mb-6">spa</span>
+              <h3 class="text-2xl font-serif mb-3">Топлота</h3>
+              <p class="text-ink/60">Създаваме атмосфера на спокойствие, където можете да избягате от стреса на деня.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team Section -->
+      <section class="py-24 px-6 bg-[#F6F3F0]">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16 reveal">
+            <span class="text-sm font-medium tracking-[0.2em] text-rose uppercase mb-4 block">ЗАПОЗНАЙ СЕ С ЕКИПА</span>
+            <h2 class="text-4xl md:text-5xl font-serif">Хората зад Emi's Way.</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+            <div class="text-center group reveal stagger-1">
+              <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-2 border-rose/20 p-1">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400" alt="Team" class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500" />
+              </div>
+              <h4 class="text-xl font-serif font-semibold">Емилия Иванова</h4>
+              <p class="text-rose text-sm font-medium mb-3">Основател & Терапевт</p>
+            </div>
+            <div class="text-center group reveal stagger-2">
+              <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-2 border-rose/20 p-1">
+                <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&q=80&w=400" alt="Team" class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500" />
+              </div>
+              <h4 class="text-xl font-serif font-semibold">Светлана Кръстева</h4>
+              <p class="text-rose text-sm font-medium mb-3">Експерт Козметолог</p>
+            </div>
+            <div class="text-center group reveal stagger-3">
+              <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-2 border-rose/20 p-1">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400" alt="Team" class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500" />
+              </div>
+              <h4 class="text-xl font-serif font-semibold">Габриела Бончева</h4>
+              <p class="text-rose text-sm font-medium mb-3">Мастър Маникюрист</p>
+            </div>
+            <div class="text-center group reveal stagger-4">
+              <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-2 border-rose/20 p-1">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400" alt="Team" class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500" />
+              </div>
+              <h4 class="text-xl font-serif font-semibold">Мария Симова</h4>
+              <p class="text-rose text-sm font-medium mb-3">Стилист Коафьор</p>
+            </div>
+            <div class="text-center group reveal stagger-5">
+              <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-2 border-rose/20 p-1">
+                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=400" alt="Team" class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500" />
+              </div>
+              <h4 class="text-xl font-serif font-semibold">Христина Витанова</h4>
+              <p class="text-rose text-sm font-medium mb-3">Мениджър Студио</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="py-32 px-6 bg-bg text-center relative overflow-hidden">
+        <div class="max-w-2xl mx-auto reveal">
+          <h2 class="text-4xl md:text-5xl font-serif mb-10">Искаш да се запознаем лично?</h2>
+          <a href="/contact.html" class="btn-primary text-lg">Запиши час за консултация</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#F6F3F0] py-16 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="space-y-6">
+          <div class="text-xl font-serif italic text-rose">Emi's Way</div>
+          <p class="text-ink/70 text-sm leading-relaxed">
+            Студио за красота в сърцето на София, посветено на твоята естествена красота и спокойствие.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Навигация</h4>
+          <ul class="space-y-4 text-sm text-ink/70">
+            <li><a href="/" class="hover:text-rose transition-colors">Начало</a></li>
+            <li><a href="/about.html" class="hover:text-rose transition-colors">За нас</a></li>
+            <li><a href="/services.html" class="hover:text-rose transition-colors">Услуги</a></li>
+            <li><a href="/gallery.html" class="hover:text-rose transition-colors">Галерия</a></li>
+            <li><a href="/contact.html" class="hover:text-rose transition-colors">Контакти</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Работно време</h4>
+          <ul class="space-y-2 text-sm text-ink/70">
+            <li>Пон - Пет: 09:00 - 19:00</li>
+            <li>Събота: 10:00 - 17:00</li>
+            <li>Неделя: Почивен ден</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Последвай ни</h4>
+          <div class="flex flex-col space-y-4 text-sm text-ink/70">
+            <a href="https://www.instagram.com/emis.way/" target="_blank" rel="noopener noreferrer" class="hover:text-rose transition-colors">Instagram @emis.way</a>
+            <a href="#" class="hover:text-rose transition-colors">Facebook</a>
+          </div>
+          <div class="mt-8 text-xs text-ink/40">
+            © 2025 Emi's Way
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/site.ts"></script>
+  </body>
+</html>

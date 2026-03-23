@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Jost", sans-serif;
+  
+  --color-bg: #FBF8F5;
+  --color-ink: #2C2C2C;
+  --color-rose: #C97D6E;
+  --color-sage: #8FAF8C;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-rose text-white px-8 py-3 rounded-full font-medium transition-all hover:bg-rose/90 active:scale-95;
+  }
+  
+  .btn-outline {
+    @apply border border-rose text-rose px-8 py-3 rounded-full font-medium transition-all hover:bg-rose hover:text-white active:scale-95;
+  }
+
+  .nav-link {
+    @apply text-ink hover:text-rose transition-colors font-medium;
+  }
+  
+  .nav-link.active {
+    @apply text-rose border-b border-rose/30 pb-1;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered animation delays */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* Testimonials styles are defined inline in index.html */

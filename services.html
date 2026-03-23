@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Услуги | Emi's Way</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-bg/80 backdrop-blur-lg border-b border-ink/5">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/" class="text-2xl font-serif italic text-rose">Emi's Way</a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="/" class="nav-link">Начало</a>
+          <a href="/about.html" class="nav-link">За нас</a>
+          <a href="/services.html" class="nav-link active">Услуги</a>
+          <a href="/gallery.html" class="nav-link">Галерия</a>
+          <a href="/contact.html" class="nav-link">Контакти</a>
+        </div>
+        <a href="/booking.html" class="hidden md:inline-block btn-primary py-2 px-6 text-sm">Запиши час</a>
+        <button id="mobile-menu-btn" class="md:hidden text-ink p-1" aria-label="Меню">
+          <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-bg/97 backdrop-blur-lg flex-col items-center justify-center gap-8">
+      <a href="/" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Начало</a>
+      <a href="/about.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">За нас</a>
+      <a href="/services.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Услуги</a>
+      <a href="/gallery.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Галерия</a>
+      <a href="/contact.html" class="text-3xl font-serif italic text-ink hover:text-rose transition-colors">Контакти</a>
+      <a href="/booking.html" class="btn-primary mt-4">Запиши час</a>
+    </div>
+
+    <main class="pt-32 pb-24">
+      <!-- Header -->
+      <header class="max-w-7xl mx-auto px-6 mb-20 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="text-rose font-medium tracking-[0.2em] text-sm mb-4 block uppercase">УСЛУГИ</span>
+            <h1 class="text-5xl md:text-7xl font-serif italic leading-tight mb-6">Всичко, от което се нуждаеш.</h1>
+            <p class="text-lg text-ink/60 font-light leading-relaxed max-w-lg">
+              Прозрачни цени, без скрити такси — защото доверието започва от честността. Открийте нашия селектиран списък от процедури за Вашата естествена красота.
+            </p>
+          </div>
+          <div class="hidden md:block w-32 h-32 bg-rose/5 rounded-full overflow-hidden border border-rose/10">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=400" alt="Abstract" class="w-full h-full object-cover opacity-50" />
+          </div>
+        </div>
+      </header>
+
+      <!-- Services Grid -->
+      <section class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Category 1 -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-ink/5 reveal stagger-1">
+            <div class="flex items-center gap-4 mb-8">
+              <span class="material-symbols-outlined text-rose text-3xl">brush</span>
+              <h3 class="text-xl font-serif text-rose">Перманентен грим</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Вежди Powder Brows</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">от €150</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">NanoPhiBrows</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€180</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Очна линия</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€120</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Устни (Aquarelle)</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€160</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">BB Glow</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€90</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-ink/5 reveal stagger-2">
+            <div class="flex items-center gap-4 mb-8">
+              <span class="material-symbols-outlined text-rose text-3xl">face_6</span>
+              <h3 class="text-xl font-serif text-rose">Лечения за лице</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">HydraFacial</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€110</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Микронидлинг</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€85</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Мезотерапия</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€95</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">PRP Терапия</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€140</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Химичен пилинг</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€65</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-ink/5 reveal stagger-3">
+            <div class="flex items-center gap-4 mb-8">
+              <span class="material-symbols-outlined text-rose text-3xl">visibility</span>
+              <h3 class="text-xl font-serif text-rose">Мигли</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Класически</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€45</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">3D Обем</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€60</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Руски обем</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€80</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Ламиниране на мигли</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€40</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-ink/5 reveal stagger-4">
+            <div class="flex items-center gap-4 mb-8">
+              <span class="material-symbols-outlined text-rose text-3xl">spa</span>
+              <h3 class="text-xl font-serif text-rose">Тяло & Депилация</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Фотоепилация (Зона)</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">от €30</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Кола маска (цяло)</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€50</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Релаксиращ масаж</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€55</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Антицелулитен</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€45</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 5 -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-ink/5 reveal stagger-5">
+            <div class="flex items-center gap-4 mb-8">
+              <span class="material-symbols-outlined text-rose text-3xl">palette</span>
+              <h3 class="text-xl font-serif text-rose">Маникюр & Педикюр</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Класически маникюр</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€25</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Гел лак</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€35</span>
+              </li>
+              <li class="flex justify-between items-end gap-2">
+                <span class="text-ink font-medium">Педикюр</span>
+                <span class="flex-grow border-b border-ink/5 mb-1"></span>
+                <span class="text-rose font-medium">€45</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-32 max-w-4xl mx-auto px-6 text-center reveal">
+        <div class="bg-rose/5 py-16 px-12 rounded-[2rem] border border-rose/10">
+          <p class="text-2xl font-serif italic text-rose leading-relaxed mb-8">
+            "Не си сигурна коя процедура е подходяща за теб? Запиши безплатна консултация."
+          </p>
+          <a href="/contact.html" class="btn-primary">Свържи се с нас</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#F6F3F0] py-16 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="space-y-6">
+          <div class="text-xl font-serif italic text-rose">Emi's Way</div>
+          <p class="text-ink/70 text-sm leading-relaxed">
+            Студио за красота в сърцето на София, посветено на твоята естествена красота и спокойствие.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Навигация</h4>
+          <ul class="space-y-4 text-sm text-ink/70">
+            <li><a href="/" class="hover:text-rose transition-colors">Начало</a></li>
+            <li><a href="/about.html" class="hover:text-rose transition-colors">За нас</a></li>
+            <li><a href="/services.html" class="hover:text-rose transition-colors">Услуги</a></li>
+            <li><a href="/gallery.html" class="hover:text-rose transition-colors">Галерия</a></li>
+            <li><a href="/contact.html" class="hover:text-rose transition-colors">Контакти</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Работно време</h4>
+          <ul class="space-y-2 text-sm text-ink/70">
+            <li>Пон - Пет: 09:00 - 19:00</li>
+            <li>Събота: 10:00 - 17:00</li>
+            <li>Неделя: Почивен ден</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Последвай ни</h4>
+          <div class="flex flex-col space-y-4 text-sm text-ink/70">
+            <a href="https://www.instagram.com/emis.way/" target="_blank" rel="noopener noreferrer" class="hover:text-rose transition-colors">Instagram @emis.way</a>
+            <a href="#" class="hover:text-rose transition-colors">Facebook</a>
+          </div>
+          <div class="mt-8 text-xs text-ink/40">
+            © 2025 Emi's Way
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/site.ts"></script>
+  </body>
+</html>
